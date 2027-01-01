@@ -64,12 +64,33 @@
   var scores = document.querySelectorAll(".score > span");
   var totaal = document.querySelector(".score strong");
   var titel = document.querySelector(".score div h2");
-  var venster = document.querySelector("dialog");
+  var venster = document.querySelector("#melding");
   var terug = document.querySelector("#terug");
   var bevestig = document.querySelector("#bevestig");
   var opslag = document.querySelector("#opslag");
+  var naamSleutel = "dice-dash:naam";
+  var spelersnaam = document.querySelector("#spelersnaam");
+  var naamvenster = document.querySelector("#naamvenster");
+  var invoer = document.querySelector("#naam");
+  document.querySelector("#speler").onclick = () => {
+    invoer.value = spelersnaam.textContent;
+    naamvenster.showModal();
+    invoer.select();
+  };
+  naamvenster.querySelector('button[type="button"]').onclick = () => naamvenster.close();
+  naamvenster.querySelector("form").onsubmit = () => {
+    const naam = invoer.value.trim();
+    spelersnaam.textContent = naam || invoer.placeholder;
+    try {
+      if (naam) localStorage.setItem(naamSleutel, naam);
+      else localStorage.removeItem(naamSleutel);
+    } catch {
+      waarschuwing("Je naam blijft alleen tijdens dit bezoek beschikbaar.");
+    }
+  };
   var blad = nieuwBlad();
   try {
+    spelersnaam.textContent = localStorage.getItem(naamSleutel)?.trim() || invoer.placeholder;
     const bewaard = localStorage.getItem(sleutel);
     if (bewaard !== null) {
       const data = JSON.parse(bewaard);

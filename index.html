@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8ef">
   <title>Dice Dash · Scoreblad</title>
-  <link rel="stylesheet" href="./scoreblad.css?v=2">
-  <script defer src="./scoreblad.js?v=2"></script>
+  <link rel="stylesheet" href="./scoreblad.css?v=3">
+  <script defer src="./scoreblad.js?v=3"></script>
 </head>
 <body class="grid min-h-dvh place-items-center bg-[#faf8ef] font-sans text-[#182739]">
   <svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
@@ -35,11 +35,17 @@
         </svg>
         <span>Dice <span class="text-[#de4236]">Dash</span></span>
       </h1>
-      <div class="flex items-center gap-[0.8cqw] font-bold">
-        <svg aria-hidden="true" class="size-[1.35em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-          <circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-8.5 17-8.5 17 0"/>
-        </svg>
-        Speler 1
+      <div class="flex h-full items-center gap-[0.8cqw] font-bold">
+        <button id="speler" aria-haspopup="dialog" class="flex h-full max-w-[38cqw] items-center gap-[0.6cqw] rounded-lg px-[0.5cqw] hover:bg-slate-900/5">
+          <svg aria-hidden="true" class="size-[1.35em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-8.5 17-8.5 17 0"/>
+          </svg>
+          <bdi id="spelersnaam" class="truncate">Speler 1</bdi>
+          <svg aria-hidden="true" class="size-[0.95em] shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/>
+          </svg>
+          <span class="sr-only">Naam wijzigen</span>
+        </button>
         <button id="nieuw" class="ml-[1cqw] rounded-full border border-slate-400 px-[1.2cqw] py-[0.5cqw] font-semibold">Nieuw spel</button>
       </div>
     </header>
@@ -126,7 +132,19 @@
     Draai je telefoon voor een groter scoreblad.
   </p>
   <p id="opslag" role="status" hidden class="fixed bottom-0 bg-amber-100 px-2 text-center text-xs text-amber-950"></p>
-  <dialog aria-labelledby="vraag" aria-describedby="uitleg" class="m-auto w-[min(90vw,24rem)] max-h-[92dvh] rounded-2xl bg-[#faf8ef] p-5 text-[#182739] shadow-xl backdrop:bg-slate-950/45">
+  <dialog id="naamvenster" aria-labelledby="naamtitel">
+    <form method="dialog">
+      <h2 id="naamtitel" class="text-xl font-extrabold">Naam wijzigen</h2>
+      <label class="sr-only" for="naam">Spelersnaam</label>
+      <input id="naam" autofocus autocomplete="nickname" enterkeyhint="done" placeholder="Speler 1" dir="auto"
+             class="mt-4 w-full rounded-xl border border-slate-400 bg-white px-3 py-2.5 text-base focus:outline-2 focus:outline-slate-800">
+      <div class="mt-4 flex justify-end gap-3 font-bold">
+        <button type="button" class="rounded-xl border border-slate-300 px-4 py-3">Annuleren</button>
+        <button type="submit" class="rounded-xl bg-[#182739] px-4 py-3 text-white">Opslaan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="melding" aria-labelledby="vraag" aria-describedby="uitleg">
     <h2 id="vraag" class="text-xl font-extrabold"></h2>
     <p id="uitleg" class="mt-2 text-base"></p>
     <div class="mt-5 flex justify-end gap-3 font-bold">
