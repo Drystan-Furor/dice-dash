@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8ef">
   <title>Dice Dash · Scoreblad</title>
-  <link rel="stylesheet" href="./scoreblad.css">
+  <link rel="stylesheet" href="./scoreblad.css?v=2">
+  <script defer src="./scoreblad.js?v=2"></script>
 </head>
 <body class="grid min-h-dvh place-items-center bg-[#faf8ef] font-sans text-[#182739]">
   <svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
@@ -39,29 +40,50 @@
           <circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-8.5 17-8.5 17 0"/>
         </svg>
         Speler 1
+        <button id="nieuw" class="ml-[1cqw] rounded-full border border-slate-400 px-[1.2cqw] py-[0.5cqw] font-semibold">Nieuw spel</button>
       </div>
     </header>
 
     <section aria-label="Getallenrijen" class="grid min-h-0 grid-rows-4 gap-[var(--ruimte)]">
       <div class="rij rood" role="group" aria-label="Rood">
         <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
-        <span>2</span> <span>3</span> <span>4</span> <span>5</span> <span>6</span> <span>7</span> <span>8</span> <span>9</span> <span>10</span> <span>11</span> <span>12</span>
-        <svg class="slot" role="img" aria-label="Open slot" viewBox="0 0 40 40"><use href="#slot"/></svg>
+        <button class="getal"><span>2</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>12</span></button>
+        <button class="slot" aria-label="Open slot">
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <use href="#slot"/>
+            <path class="beugel" d="M27 12v7" stroke="currentColor" stroke-width="3.7"/>
+          </svg>
+        </button>
       </div>
       <div class="rij geel" role="group" aria-label="Geel">
         <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
-        <span>2</span> <span>3</span> <span>4</span> <span>5</span> <span>6</span> <span>7</span> <span>8</span> <span>9</span> <span>10</span> <span>11</span> <span>12</span>
-        <svg class="slot" role="img" aria-label="Open slot" viewBox="0 0 40 40"><use href="#slot"/></svg>
+        <button class="getal"><span>2</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>12</span></button>
+        <button class="slot" aria-label="Open slot">
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <use href="#slot"/>
+            <path class="beugel" d="M27 12v7" stroke="currentColor" stroke-width="3.7"/>
+          </svg>
+        </button>
       </div>
       <div class="rij groen" role="group" aria-label="Groen">
         <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
-        <span>12</span> <span>11</span> <span>10</span> <span>9</span> <span>8</span> <span>7</span> <span>6</span> <span>5</span> <span>4</span> <span>3</span> <span>2</span>
-        <svg class="slot" role="img" aria-label="Open slot" viewBox="0 0 40 40"><use href="#slot"/></svg>
+        <button class="getal"><span>12</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>2</span></button>
+        <button class="slot" aria-label="Open slot">
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <use href="#slot"/>
+            <path class="beugel" d="M27 12v7" stroke="currentColor" stroke-width="3.7"/>
+          </svg>
+        </button>
       </div>
       <div class="rij blauw" role="group" aria-label="Blauw">
         <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
-        <span>12</span> <span>11</span> <span>10</span> <span>9</span> <span>8</span> <span>7</span> <span>6</span> <span>5</span> <span>4</span> <span>3</span> <span>2</span>
-        <svg class="slot" role="img" aria-label="Open slot" viewBox="0 0 40 40"><use href="#slot"/></svg>
+        <button class="getal"><span>12</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>2</span></button>
+        <button class="slot" aria-label="Open slot">
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <use href="#slot"/>
+            <path class="beugel" d="M27 12v7" stroke="currentColor" stroke-width="3.7"/>
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -80,8 +102,8 @@
       </table>
       <div class="grid grid-rows-[auto_1fr] gap-[0.5cqw] border-l border-[#c6c7bf] pl-[1.6cqw]">
         <h2 class="flex items-center justify-between whitespace-nowrap font-extrabold">Misworpen <span class="text-[#b82929]">−5 elk</span></h2>
-        <div class="grid grid-cols-4 gap-[0.7cqw]" aria-label="Vier lege vakjes" role="img">
-          <span class="misworp"></span><span class="misworp"></span><span class="misworp"></span><span class="misworp"></span>
+        <div class="grid grid-cols-4 gap-[0.7cqw]" aria-label="Misworpen" role="group">
+          <button class="misworp"></button><button class="misworp"></button><button class="misworp"></button><button class="misworp"></button>
         </div>
       </div>
     </section>
@@ -95,7 +117,7 @@
       <span class="border-[#87909b] bg-white" aria-label="Strafpunten">0</span> =
       <div class="flex h-full items-center justify-evenly rounded-[1.2cqw] bg-[#182739] text-white">
         <h2 class="text-[0.7em] font-bold">Totaal</h2>
-        <strong class="text-[1.25em]">0</strong>
+        <strong aria-live="polite" class="text-[1.25em]">0</strong>
       </div>
     </section>
   </main>
@@ -103,5 +125,14 @@
   <p class="absolute bottom-[8dvh] px-3 text-center text-sm font-semibold text-slate-600 landscape:hidden [@media(min-aspect-ratio:4/5)]:hidden">
     Draai je telefoon voor een groter scoreblad.
   </p>
+  <p id="opslag" role="status" hidden class="fixed bottom-0 bg-amber-100 px-2 text-center text-xs text-amber-950"></p>
+  <dialog aria-labelledby="vraag" aria-describedby="uitleg" class="m-auto w-[min(90vw,24rem)] max-h-[92dvh] rounded-2xl bg-[#faf8ef] p-5 text-[#182739] shadow-xl backdrop:bg-slate-950/45">
+    <h2 id="vraag" class="text-xl font-extrabold"></h2>
+    <p id="uitleg" class="mt-2 text-base"></p>
+    <div class="mt-5 flex justify-end gap-3 font-bold">
+      <button id="terug" autofocus class="rounded-xl border border-slate-300 px-4 py-3">Annuleren</button>
+      <button id="bevestig" class="rounded-xl bg-[#182739] px-4 py-3 text-white"></button>
+    </div>
+  </dialog>
 </body>
 </html>
