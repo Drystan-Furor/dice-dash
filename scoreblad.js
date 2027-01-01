@@ -53,6 +53,71 @@
     return geldigePosities(data.misworpen, 3) && Array.isArray(data.rijen) && data.rijen.length === 4 && data.rijen.every((rij) => rij && typeof rij.doorAnder === "boolean" && geldigePosities(rij.kruisjes, laatste) && (!eigenSlot(rij) || !rij.doorAnder && rij.kruisjes.length > minimum));
   }
 
+  // delen.ts
+  var anderSlot = 1 << laatste + 1;
+  function masker(posities2) {
+    return posities2.reduce((bits, i) => bits | 1 << i, 0);
+  }
+  function posities(bits, aantal) {
+    return Array.from({ length: aantal }, (_, i) => i).filter((i) => bits & 1 << i);
+  }
+  function maakDeelbericht(naam, blad2, adres) {
+    const code = blad2.rijen.map((rij) => {
+      const bits = masker(rij.kruisjes) | (rij.doorAnder ? anderSlot : 0);
+      return bits.toString(16).padStart(3, "0");
+    }).join("") + masker(blad2.misworpen).toString(16);
+    const url = new URL(adres);
+    url.search = "";
+    url.hash = `score=1.${encodeURIComponent(naam)}.${code}`;
+    const { rijen: rijen2, totaal: totaal2, straf } = score(blad2);
+    const text = [
+      `\u{1F3B2} Dice Dash \xB7 ${naam}`,
+      `\u{1F7E5} ${rijen2[0]}  \u{1F7E8} ${rijen2[1]}  \u{1F7E9} ${rijen2[2]}  \u{1F7E6} ${rijen2[3]}`,
+      `Strafpunten: ${straf}`,
+      `\u{1F3C6} ${totaal2} ${totaal2 === 1 ? "punt" : "punten"}`,
+      "Bekijk mijn scoreblad \u{1F447}"
+    ].join("\n");
+    return { text, url: url.href };
+  }
+  function leesDeellink(hash) {
+    const delen = /^#score=1\.(.+)\.([0-9a-f]{13})$/.exec(hash);
+    if (!delen) return null;
+    let naam;
+    try {
+      naam = decodeURIComponent(delen[1]).trim();
+    } catch {
+      return null;
+    }
+    if (!naam || /[\r\n]/.test(naam)) return null;
+    const code = delen[2];
+    const blad2 = nieuwBlad();
+    blad2.rijen.forEach((rij, i) => {
+      const bits = parseInt(code.slice(i * 3, i * 3 + 3), 16);
+      rij.kruisjes = posities(bits, laatste + 1);
+      rij.doorAnder = Boolean(bits & anderSlot);
+    });
+    blad2.misworpen = posities(parseInt(code[12], 16), 4);
+    return geldigBlad(blad2) ? { naam, blad: blad2 } : null;
+  }
+  async function deelScore(bericht, apparaat) {
+    if (apparaat.share) {
+      try {
+        await apparaat.share(bericht);
+        return "gedeeld";
+      } catch (fout) {
+        if (fout instanceof Error && fout.name === "AbortError") return "geannuleerd";
+      }
+    }
+    const tekst = `${bericht.text}
+${bericht.url}`;
+    try {
+      await apparaat.clipboard.writeText(tekst);
+      return "gekopieerd";
+    } catch {
+      return "handmatig";
+    }
+  }
+
   // scoreblad.ts
   var sleutel = "dice-dash:v1";
   var rijen = Array.from(document.querySelectorAll(".rij"), (element) => ({
@@ -151,10 +216,10 @@
     svg.append(slag);
     knop.append(svg);
   }
-  function toonBlad() {
-    const stand = score(blad);
+  function toonBlad(weergave = blad) {
+    const stand = score(weergave);
     rijen.forEach(({ kleur, getallen, slot }, i) => {
-      const rij = blad.rijen[i];
+      const rij = weergave.rijen[i];
       getallen.forEach((knop, j) => {
         const staat = status(rij, j);
         knop.dataset.status = staat;
@@ -169,7 +234,7 @@
     });
     misworpen.forEach((knop, i) => {
       knop.setAttribute("aria-label", `Misworp ${i + 1}`);
-      markeer(knop, blad.misworpen.includes(i), 48 + i);
+      markeer(knop, weergave.misworpen.includes(i), 48 + i);
     });
     scores[4].textContent = String(stand.straf);
     titel.textContent = stand.einde ? "Eindscore" : "Totaal";
@@ -251,5 +316,40 @@
       blad = nieuwBlad();
     });
   };
-  toonBlad();
+  var deelknop = document.querySelector("#delen");
+  var gekopieerd = document.querySelector("#gekopieerd");
+  var kopie = document.querySelector("#kopie");
+  var verbergMelding;
+  deelknop.onclick = async () => {
+    const bericht = maakDeelbericht(spelersnaam.textContent, blad, location.href);
+    const resultaat = await deelScore(bericht, navigator);
+    if (resultaat === "gekopieerd") {
+      gekopieerd.hidden = false;
+      window.clearTimeout(verbergMelding);
+      verbergMelding = window.setTimeout(() => {
+        gekopieerd.hidden = true;
+      }, 2500);
+    } else if (resultaat === "handmatig") {
+      const veld = kopie.querySelector("textarea");
+      veld.value = bericht.text + "\n" + bericht.url;
+      kopie.showModal();
+      veld.select();
+    }
+  };
+  function toonPagina() {
+    document.querySelectorAll("dialog[open]").forEach((venster2) => venster2.close());
+    const gedeeld = leesDeellink(location.hash);
+    document.querySelector("#bediening").hidden = !!gedeeld;
+    document.querySelector("#gedeeld").hidden = !gedeeld;
+    document.querySelector("#afzender").textContent = gedeeld?.naam ?? "";
+    document.querySelectorAll(".rij button, .misworp").forEach((knop) => {
+      knop.disabled = !!gedeeld;
+    });
+    toonBlad(gedeeld?.blad);
+    if (!gedeeld && location.hash.startsWith("#score=")) {
+      melding("Ongeldige scorelink", "Het gedeelde scoreblad kon niet worden geopend. Je ziet je eigen scoreblad.");
+    }
+  }
+  window.addEventListener("hashchange", toonPagina);
+  toonPagina();
 })();

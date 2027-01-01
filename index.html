@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8ef">
   <title>Dice Dash · Scoreblad</title>
-  <link rel="stylesheet" href="./scoreblad.css?v=3">
-  <script defer src="./scoreblad.js?v=3"></script>
+  <link rel="stylesheet" href="./scoreblad.css?v=4">
+  <script defer src="./scoreblad.js?v=4"></script>
 </head>
 <body class="grid min-h-dvh place-items-center bg-[#faf8ef] font-sans text-[#182739]">
   <svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
@@ -35,8 +35,8 @@
         </svg>
         <span>Dice <span class="text-[#de4236]">Dash</span></span>
       </h1>
-      <div class="flex h-full items-center gap-[0.8cqw] font-bold">
-        <button id="speler" aria-haspopup="dialog" class="flex h-full max-w-[38cqw] items-center gap-[0.6cqw] rounded-lg px-[0.5cqw] hover:bg-slate-900/5">
+      <div id="bediening" class="flex h-full items-center gap-[0.8cqw] font-bold">
+        <button id="speler" aria-haspopup="dialog" class="flex h-full max-w-[32cqw] items-center gap-[0.6cqw] rounded-lg px-[0.5cqw] hover:bg-slate-900/5">
           <svg aria-hidden="true" class="size-[1.35em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
             <circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-8.5 17-8.5 17 0"/>
           </svg>
@@ -46,7 +46,17 @@
           </svg>
           <span class="sr-only">Naam wijzigen</span>
         </button>
-        <button id="nieuw" class="ml-[1cqw] rounded-full border border-slate-400 px-[1.2cqw] py-[0.5cqw] font-semibold">Nieuw spel</button>
+        <button id="delen" aria-label="Score delen" title="Score delen" class="flex items-center gap-[0.55cqw] rounded-full bg-[#182739] px-[1.2cqw] py-[0.5cqw] font-semibold text-white">
+          <svg aria-hidden="true" class="size-[1.15em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/>
+          </svg>
+          Delen
+        </button>
+        <button id="nieuw" class="rounded-full border border-slate-400 px-[1.2cqw] py-[0.5cqw] font-semibold">Nieuw spel</button>
+      </div>
+      <div id="gedeeld" hidden class="flex items-center gap-[1.5cqw]">
+        <span class="max-w-[40cqw] truncate">Gedeeld door <bdi id="afzender"></bdi></span>
+        <a href="./" class="rounded-full bg-[#182739] px-[1.2cqw] py-[0.65cqw] font-semibold text-white">Mijn scoreblad</a>
       </div>
     </header>
 
@@ -132,6 +142,15 @@
     Draai je telefoon voor een groter scoreblad.
   </p>
   <p id="opslag" role="status" hidden class="fixed bottom-0 bg-amber-100 px-2 text-center text-xs text-amber-950"></p>
+  <p id="gekopieerd" role="status" hidden class="fixed top-[12dvh] rounded-xl bg-[#182739] px-4 py-2 text-sm font-bold text-white shadow-lg">Score en link gekopieerd</p>
+  <dialog id="kopie" aria-labelledby="kopietitel">
+    <h2 id="kopietitel" class="text-xl font-extrabold">Score delen</h2>
+    <label for="bericht" class="my-2 block">Kopieer dit bericht en plak het in je chat.</label>
+    <textarea id="bericht" readonly rows="6" class="w-full rounded-lg border border-slate-400 bg-white p-2 text-base"></textarea>
+    <form method="dialog" class="mt-3 text-right">
+      <button class="rounded-xl bg-[#182739] px-4 py-3 font-bold text-white">Sluiten</button>
+    </form>
+  </dialog>
   <dialog id="naamvenster" aria-labelledby="naamtitel">
     <form method="dialog">
       <h2 id="naamtitel" class="text-xl font-extrabold">Naam wijzigen</h2>
