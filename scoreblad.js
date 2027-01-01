@@ -118,6 +118,49 @@ ${bericht.url}`;
     }
   }
 
+  // scherm.ts
+  function koppelSchermknop(knop, melding2) {
+    function werkKnopBij() {
+      const actief = !!document.fullscreenElement;
+      knop.title = actief ? "Volledig scherm verlaten" : "Volledig scherm";
+      knop.setAttribute("aria-label", knop.title);
+      knop.setAttribute("aria-pressed", String(actief));
+    }
+    function toonHulp() {
+      const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      if (apple) {
+        melding2(
+          "Spelen zonder browserbalken",
+          "Open Dice Dash in Safari. Tik in Safari op Deel \u2192 Zet op beginscherm. Zet \u2018Open als webapp\u2019 aan als je die optie ziet en tik op \u2018Voeg toe\u2019. Start daarna via het nieuwe icoon. Je huidige spel blijft in deze browser."
+        );
+      } else {
+        melding2(
+          "Volledig scherm niet beschikbaar",
+          "Deze browser staat volledig scherm hier niet toe. Open Dice Dash rechtstreeks in je browser of kies \u2018App installeren\u2019 of \u2018Toevoegen aan startscherm\u2019 als je browser die optie biedt."
+        );
+      }
+    }
+    knop.onclick = async () => {
+      if (document.fullscreenElement) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          melding2("Volledig scherm verlaten", "Gebruik de terugknop van je apparaat of druk op Escape.");
+        }
+      } else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+        try {
+          await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+        } catch {
+          toonHulp();
+        }
+      } else {
+        toonHulp();
+      }
+    };
+    document.addEventListener("fullscreenchange", werkKnopBij);
+    werkKnopBij();
+  }
+
   // scoreblad.ts
   var sleutel = "dice-dash:v1";
   var rijen = Array.from(document.querySelectorAll(".rij"), (element) => ({
@@ -194,6 +237,7 @@ ${bericht.url}`;
     (actie ? terug : bevestig).focus();
   }
   terug.onclick = () => venster.close();
+  koppelSchermknop(document.querySelector("#scherm"), melding);
   function markeer(knop, gezet, nummer) {
     knop.setAttribute("aria-pressed", String(gezet));
     const kruis = knop.querySelector(".kruis");

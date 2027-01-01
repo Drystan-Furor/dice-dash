@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dice Dash">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./dice-dash.png">
   <title>Dice Dash · Scoreblad</title>
-  <link rel="stylesheet" href="./scoreblad.css?v=4">
-  <script defer src="./scoreblad.js?v=4"></script>
+  <link rel="stylesheet" href="./scoreblad.css?v=5">
+  <script defer src="./scoreblad.js?v=5"></script>
 </head>
 <body class="grid min-h-dvh place-items-center bg-[#faf8ef] font-sans text-[#182739]">
   <svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
@@ -20,9 +24,9 @@
   </svg>
 
   <main class="blad">
-    <header class="flex items-center justify-between px-[0.5cqw]">
-      <h1 class="flex h-full items-center gap-[0.7cqw] font-black italic tracking-[-0.06em] uppercase">
-        <svg aria-hidden="true" viewBox="0 0 74 52" class="h-full">
+    <header class="flex items-center gap-[1cqw] whitespace-nowrap px-[0.5cqw]">
+      <h1 class="mr-auto flex h-full shrink-0 items-center gap-[0.7cqw] font-black italic tracking-[-0.06em] uppercase">
+        <svg aria-hidden="true" viewBox="0 0 74 52" class="h-[1.15em] w-[1.64em] shrink-0">
           <path d="M8 15h18M2 25h18M10 35h9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"/>
           <g transform="rotate(13 47 26)">
             <rect x="26" y="5" width="42" height="42" rx="10" fill="currentColor"/>
@@ -35,7 +39,7 @@
         </svg>
         <span>Dice <span class="text-[#de4236]">Dash</span></span>
       </h1>
-      <div id="bediening" class="flex h-full items-center gap-[0.8cqw] font-bold">
+      <div id="bediening" class="flex h-full min-w-0 items-center gap-[0.8cqw] font-bold">
         <button id="speler" aria-haspopup="dialog" class="flex h-full max-w-[32cqw] items-center gap-[0.6cqw] rounded-lg px-[0.5cqw] hover:bg-slate-900/5">
           <svg aria-hidden="true" class="size-[1.35em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
             <circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-8.5 17-8.5 17 0"/>
@@ -46,18 +50,25 @@
           </svg>
           <span class="sr-only">Naam wijzigen</span>
         </button>
-        <button id="delen" aria-label="Score delen" title="Score delen" class="flex items-center gap-[0.55cqw] rounded-full bg-[#182739] px-[1.2cqw] py-[0.5cqw] font-semibold text-white">
+        <button id="delen" aria-label="Score delen" title="Score delen" class="flex shrink-0 items-center gap-[0.55cqw] rounded-full bg-[#182739] px-[1.2cqw] py-[0.5cqw] font-semibold text-white">
           <svg aria-hidden="true" class="size-[1.15em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/>
           </svg>
           Delen
         </button>
-        <button id="nieuw" class="rounded-full border border-slate-400 px-[1.2cqw] py-[0.5cqw] font-semibold">Nieuw spel</button>
+        <button id="nieuw" class="shrink-0 rounded-full border border-slate-400 px-[1.2cqw] py-[0.5cqw] font-semibold">Nieuw spel</button>
       </div>
-      <div id="gedeeld" hidden class="flex items-center gap-[1.5cqw]">
+      <div id="gedeeld" hidden class="flex min-w-0 items-center gap-[1.5cqw]">
         <span class="max-w-[40cqw] truncate">Gedeeld door <bdi id="afzender"></bdi></span>
         <a href="./" class="rounded-full bg-[#182739] px-[1.2cqw] py-[0.65cqw] font-semibold text-white">Mijn scoreblad</a>
       </div>
+      <button id="scherm" aria-label="Volledig scherm" title="Volledig scherm" aria-pressed="false"
+              class="grid h-full w-[max(2em,5cqw)] shrink-0 place-items-center rounded-lg hover:bg-slate-900/5">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-[1.55em]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+          <path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
+        </svg>
+      </button>
     </header>
 
     <section aria-label="Getallenrijen" class="grid min-h-0 grid-rows-4 gap-[var(--ruimte)]">
