@@ -5,7 +5,8 @@
   function nieuwBlad() {
     return {
       rijen: Array.from({ length: 4 }, () => ({ kruisjes: [], doorAnder: false })),
-      misworpen: []
+      misworpen: [],
+      geschiedenis: []
     };
   }
   function eigenSlot(rij) {
@@ -176,6 +177,9 @@ ${bericht.url}`;
   var terug = document.querySelector("#terug");
   var bevestig = document.querySelector("#bevestig");
   var opslag = document.querySelector("#opslag");
+  var geschiedenis = document.querySelector("#geschiedenis");
+  var wijzigingen = document.querySelector("#wijzigingen");
+  var sjabloon = document.querySelector("#wijziging");
   var naamSleutel = "dice-dash:naam";
   var spelersnaam = document.querySelector("#spelersnaam");
   var naamvenster = document.querySelector("#naamvenster");
@@ -204,6 +208,7 @@ ${bericht.url}`;
       const data = JSON.parse(bewaard);
       if (!geldigBlad(data)) throw new Error("Ongeldig scoreblad");
       blad = data;
+      blad.geschiedenis = Array.isArray(data.geschiedenis) ? data.geschiedenis.filter(geldigeWijziging) : [];
     }
   } catch {
     waarschuwing("Je vorige scoreblad kon niet worden geladen.");
@@ -211,6 +216,34 @@ ${bericht.url}`;
   function waarschuwing(tekst) {
     opslag.textContent = tekst;
     opslag.hidden = false;
+  }
+  function geldigeWijziging(item) {
+    return item && Number.isInteger(item.rij) && Number.isInteger(item.positie)
+      && rijen[item.rij]?.getallen[item.positie] && typeof item.gezet === "boolean"
+      && Number.isInteger(item.tijd) && Number.isFinite(new Date(item.tijd).getTime());
+  }
+  function toonWijziging({ rij, positie, gezet, tijd }) {
+    const regel = sjabloon.content.firstElementChild.cloneNode(true);
+    const { kleur, getallen } = rijen[rij];
+    const getal = regel.querySelector(".historiegetal");
+    getal.classList.add(kleur);
+    getal.querySelector("b").textContent = getallen[positie].textContent;
+    getal.querySelector("span").textContent = kleur;
+    const actie = regel.querySelector(".actie");
+    actie.textContent = gezet ? "Aangekruist" : "Verwijderd";
+    actie.classList.toggle("verwijderd", !gezet);
+    const datum = new Date(tijd);
+    const twee = (n) => String(n).padStart(2, "0");
+    const moment = regel.querySelector("time");
+    moment.dateTime = datum.toISOString();
+    moment.querySelector("strong").textContent = datum.toTimeString().slice(0, 8);
+    moment.querySelector("span").textContent = [datum.getDate(), datum.getMonth() + 1, datum.getFullYear() % 100].map(twee).join("-");
+    wijzigingen.prepend(regel);
+  }
+  function logGetal(rij, positie, gezet, tijd = Date.now()) {
+    const item = { rij, positie, gezet, tijd };
+    blad.geschiedenis.push(item);
+    toonWijziging(item);
   }
   function bewaar() {
     try {
@@ -291,11 +324,17 @@ ${bericht.url}`;
     switch (status(rij, j)) {
       case "aangekruist": {
         const nieuw = naWissen(rij, j);
+        const wistSlot = eigenSlot(rij) && !eigenSlot(nieuw);
         let uitleg = "De score wordt opnieuw berekend.";
-        if (eigenSlot(rij) && !eigenSlot(nieuw)) {
+        if (wistSlot) {
           uitleg = j === laatste ? "Ook het slot wordt gewist." : `Dan blijven er minder dan vijf eerdere kruisjes over. Ook ${kleur} ${getallen[laatste].textContent} en het slot worden gewist.`;
         }
         melding(`Kruisje bij ${kleur} ${getal} wissen?`, uitleg, "Wissen", () => {
+          const tijd = Date.now();
+          if (j !== laatste && wistSlot) {
+            logGetal(i, laatste, false, tijd);
+          }
+          logGetal(i, j, false, tijd);
           blad.rijen[i] = nieuw;
         });
         break;
@@ -316,6 +355,7 @@ ${bericht.url}`;
       case "vrij":
         if (score(blad).einde && (j !== laatste || blad.misworpen.length === 4)) return afgelopen();
         aankruisen(rij, j);
+        logGetal(i, j, true);
         bewaar();
     }
   }
@@ -356,8 +396,9 @@ ${bericht.url}`;
     };
   });
   document.querySelector("#nieuw").onclick = () => {
-    melding("Nieuw spel beginnen?", "Alle kruisjes, sloten en misworpen worden gewist.", "Nieuw spel", () => {
+    melding("Nieuw spel beginnen?", "Alle kruisjes, sloten, misworpen en de geschiedenis van dit spel worden gewist.", "Nieuw spel", () => {
       blad = nieuwBlad();
+      wijzigingen.replaceChildren();
     });
   };
   var deelknop = document.querySelector("#delen");
@@ -383,6 +424,7 @@ ${bericht.url}`;
   function toonPagina() {
     document.querySelectorAll("dialog[open]").forEach((venster2) => venster2.close());
     const gedeeld = leesDeellink(location.hash);
+    geschiedenis.hidden = !!gedeeld;
     document.querySelector("#bediening").hidden = !!gedeeld;
     document.querySelector("#gedeeld").hidden = !gedeeld;
     document.querySelector("#afzender").textContent = gedeeld?.naam ?? "";
@@ -395,5 +437,6 @@ ${bericht.url}`;
     }
   }
   window.addEventListener("hashchange", toonPagina);
+  blad.geschiedenis.forEach(toonWijziging);
   toonPagina();
 })();
