@@ -1,3 +1,24 @@
+/* Het slot geeft de status aan, ook op een gedeeld scoreblad. */
+.rij > svg use[href="#dicht"] { display: none; }
+
+.rij:has(.slot[aria-pressed="true"]) {
+  background: #526071;
+  background: color-mix(in srgb, var(--band) 45%, #374354);
+  box-shadow: inset 0 .22cqw .5cqw #18273940;
+  color: #566272;
+  --vlak: #dce1e6;
+}
+
+.rij:has(.slot[aria-pressed="true"]) > svg { width: 100%; }
+.rij:has(.slot[aria-pressed="true"]) > svg use[href="#pijl"] { display: none; }
+.rij:has(.slot[aria-pressed="true"]) > svg use[href="#dicht"] { display: inline; }
+.rij:has(.slot[aria-pressed="true"]) .getal { box-shadow: none; }
+.rij .getal[data-status="gesloten"] span {
+  opacity: 1;
+  text-decoration-color: #56627299;
+  text-decoration-thickness: .075em;
+}
+
 /* Het scoreblad houdt in landschap het hele eerste scherm. */
 body {
   grid-template-columns: 100%;

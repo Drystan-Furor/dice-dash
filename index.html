@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./dice-dash-192.png">
   <title>Dice Dash · Scoreblad</title>
-  <link rel="stylesheet" href="./scoreblad.css?v=7">
+  <link rel="stylesheet" href="./scoreblad.css?v=8">
   <script defer src="./scoreblad.js?v=7"></script>
 </head>
 <body class="grid min-h-dvh place-items-center bg-[#faf8ef] font-sans text-[#182739]">
@@ -21,6 +21,10 @@
     <symbol id="slot" viewBox="0 0 40 40">
       <path d="M13 20v-7a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/>
       <path fill="currentColor" fill-rule="evenodd" d="M12 17h16q3 0 3 3v10q0 3-3 3H12q-3 0-3-3V20q0-3 3-3Zm6.6 8.6V28a1.4 1.4 0 0 0 2.8 0v-2.4a2.5 2.5 0 1 0-2.8 0Z"/>
+    </symbol>
+    <symbol id="dicht" viewBox="0 0 40 40">
+      <use href="#slot"/>
+      <path d="M27 12v7" stroke="currentColor" stroke-width="3.7"/>
     </symbol>
   </svg>
 
@@ -74,7 +78,7 @@
 
     <section aria-label="Getallenrijen" class="grid min-h-0 grid-rows-4 gap-[var(--ruimte)]">
       <div class="rij rood" role="group" aria-label="Rood">
-        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
+        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/><use href="#dicht"/></svg>
         <button class="getal"><span>2</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>12</span></button>
         <button class="slot" aria-label="Open slot">
           <svg aria-hidden="true" viewBox="0 0 40 40">
@@ -84,7 +88,7 @@
         </button>
       </div>
       <div class="rij geel" role="group" aria-label="Geel">
-        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
+        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/><use href="#dicht"/></svg>
         <button class="getal"><span>2</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>12</span></button>
         <button class="slot" aria-label="Open slot">
           <svg aria-hidden="true" viewBox="0 0 40 40">
@@ -94,7 +98,7 @@
         </button>
       </div>
       <div class="rij groen" role="group" aria-label="Groen">
-        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
+        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/><use href="#dicht"/></svg>
         <button class="getal"><span>12</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>2</span></button>
         <button class="slot" aria-label="Open slot">
           <svg aria-hidden="true" viewBox="0 0 40 40">
@@ -104,7 +108,7 @@
         </button>
       </div>
       <div class="rij blauw" role="group" aria-label="Blauw">
-        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/></svg>
+        <svg aria-hidden="true" class="w-3/4 justify-self-center text-white" viewBox="0 0 32 32"><use href="#pijl"/><use href="#dicht"/></svg>
         <button class="getal"><span>12</span></button> <button class="getal"><span>11</span></button> <button class="getal"><span>10</span></button> <button class="getal"><span>9</span></button> <button class="getal"><span>8</span></button> <button class="getal"><span>7</span></button> <button class="getal"><span>6</span></button> <button class="getal"><span>5</span></button> <button class="getal"><span>4</span></button> <button class="getal"><span>3</span></button> <button class="getal"><span>2</span></button>
         <button class="slot" aria-label="Open slot">
           <svg aria-hidden="true" viewBox="0 0 40 40">
