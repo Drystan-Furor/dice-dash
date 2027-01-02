@@ -44,12 +44,11 @@
   function aankruisen(rij, positie) {
     if (status(rij, positie) === "vrij") rij.kruisjes.push(positie);
   }
-  function naWissen(rij, positie) {
-    const kruisjes = rij.kruisjes.filter((k) => k !== positie);
-    if (kruisjes.includes(laatste) && kruisjes.length <= minimum) {
-      kruisjes.pop();
-    }
-    return { ...rij, kruisjes };
+  function magWissen(blad, rij, positie) {
+    // Een verwijdering blijft de laatste actie, ook na opnieuw laden.
+    const actie = blad.geschiedenis.at(-1);
+    return actie?.gezet === true && actie.rij === rij && actie.positie === positie
+      && blad.rijen[rij].kruisjes.at(-1) === positie;
   }
   function geldigePosities(lijst, max) {
     return Array.isArray(lijst) && lijst.every((n, i) => Number.isInteger(n) && n >= 0 && n <= max && (i === 0 || lijst[i - 1] < n));
@@ -323,8 +322,8 @@ ${bericht.url}`;
     moment.querySelector("span").textContent = [datum.getDate(), datum.getMonth() + 1, datum.getFullYear() % 100].map(twee).join("-");
     wijzigingen.prepend(regel);
   }
-  function logGetal(rij, positie, gezet, tijd = Date.now()) {
-    const item = { rij, positie, gezet, tijd };
+  function logGetal(rij, positie, gezet) {
+    const item = { rij, positie, gezet, tijd: Date.now() };
     blad.geschiedenis.push(item);
     toonWijziging(item);
   }
@@ -382,21 +381,28 @@ ${bericht.url}`;
   }
   function toonBlad(weergave = blad) {
     const stand = score(weergave);
+    const gedeeld = weergave !== blad;
     rijen.forEach(({ kleur, getallen, slot }, i) => {
       const rij = weergave.rijen[i];
       getallen.forEach((knop, j) => {
         const staat = status(rij, j);
+        const wisbaar = !stand.einde && magWissen(weergave, i, j);
+        knop.disabled = gedeeld || (!stand.einde && staat === "aangekruist" && !wisbaar);
+        knop.classList.toggle("wisbaar", wisbaar);
         knop.dataset.status = staat;
-        knop.setAttribute("aria-label", `${kleur} ${knop.textContent}, ${stand.einde ? "spel afgelopen" : staat}`);
+        const uitleg = wisbaar ? "aangekruist, tik om te wissen" : staat;
+        knop.setAttribute("aria-label", `${kleur} ${knop.textContent}, ${stand.einde ? "spel afgelopen" : uitleg}`);
         markeer(knop, staat === "aangekruist", i * 12 + j);
       });
       const label = rij.doorAnder ? "gesloten door een ander" : eigenSlot(rij) ? "zelf gesloten" : "open";
+      slot.disabled = gedeeld || (eigenSlot(rij) && getallen[laatste].disabled);
       slot.setAttribute("aria-label", `Slot ${kleur}, ${label}`);
       markeer(slot, eigenSlot(rij), i * 12 + 11);
       slot.setAttribute("aria-pressed", String(gesloten(rij)));
       scores[i].textContent = String(stand.rijen[i]);
     });
     misworpen.forEach((knop, i) => {
+      knop.disabled = gedeeld;
       knop.setAttribute("aria-label", `Misworp ${i + 1}`);
       markeer(knop, weergave.misworpen.includes(i), 48 + i);
     });
@@ -411,19 +417,11 @@ ${bericht.url}`;
     const getal = getallen[j].textContent;
     switch (status(rij, j)) {
       case "aangekruist": {
-        const nieuw = naWissen(rij, j);
-        const wistSlot = eigenSlot(rij) && !eigenSlot(nieuw);
-        let uitleg = "De score wordt opnieuw berekend.";
-        if (wistSlot) {
-          uitleg = j === laatste ? "Ook het slot wordt gewist." : `Dan blijven er minder dan vijf eerdere kruisjes over. Ook ${kleur} ${getallen[laatste].textContent} en het slot worden gewist.`;
-        }
+        if (!magWissen(blad, i, j)) return;
+        const uitleg = j === laatste ? "Ook het slot wordt gewist." : "De score wordt opnieuw berekend.";
         melding(`Kruisje bij ${kleur} ${getal} wissen?`, uitleg, "Wissen", () => {
-          const tijd = Date.now();
-          if (j !== laatste && wistSlot) {
-            logGetal(i, laatste, false, tijd);
-          }
-          logGetal(i, j, false, tijd);
-          blad.rijen[i] = nieuw;
+          rij.kruisjes.pop();
+          logGetal(i, j, false);
         });
         break;
       }
@@ -535,9 +533,6 @@ ${bericht.url}`;
     document.querySelector("#bediening").hidden = !!gedeeld;
     document.querySelector("#gedeeld").hidden = !gedeeld;
     document.querySelector("#afzender").textContent = gedeeld?.naam ?? "";
-    document.querySelectorAll(".rij button, .misworp").forEach((knop) => {
-      knop.disabled = !!gedeeld;
-    });
     toonBlad(gedeeld?.blad);
     if (!gedeeld && location.hash.startsWith("#score=")) {
       melding("Ongeldige scorelink", "Het gedeelde scoreblad kon niet worden geopend. Je ziet je eigen scoreblad.");

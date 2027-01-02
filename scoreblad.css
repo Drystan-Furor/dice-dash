@@ -19,6 +19,8 @@
   text-decoration-thickness: .075em;
 }
 
+.getal.wisbaar .kruis { color: #8615da; }
+
 html:has(#eindscherm[open]) { overflow: hidden; }
 
 #eindscherm {
