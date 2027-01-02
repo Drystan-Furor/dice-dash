@@ -19,11 +19,16 @@
     const n = rij.kruisjes.length + Number(eigenSlot(rij));
     return n * (n + 1) / 2;
   }
+  function eindreden(blad) {
+    if (blad.misworpen.length >= 4) return "Je hebt vier misworpen aangekruist.";
+    if (blad.rijen.filter(gesloten).length >= 2) return "Er zijn al twee kleuren gesloten.";
+    return "";
+  }
   function score(blad2) {
     const rijen2 = blad2.rijen.map(punten);
     const straf = blad2.misworpen.length * 5;
     const totaal2 = rijen2.reduce((som, n) => som + n, 0) - straf;
-    const einde = blad2.misworpen.length === 4 || blad2.rijen.filter(gesloten).length >= 2;
+    const einde = Boolean(eindreden(blad2));
     return { rijen: rijen2, straf, totaal: totaal2, einde };
   }
   function status(rij, positie) {
@@ -300,7 +305,7 @@ ${bericht.url}`;
       getallen.forEach((knop, j) => {
         const staat = status(rij, j);
         knop.dataset.status = staat;
-        knop.setAttribute("aria-label", `${kleur} ${knop.textContent}, ${staat}`);
+        knop.setAttribute("aria-label", `${kleur} ${knop.textContent}, ${stand.einde ? "spel afgelopen" : staat}`);
         markeer(knop, staat === "aangekruist", i * 12 + j);
       });
       const label = rij.doorAnder ? "gesloten door een ander" : eigenSlot(rij) ? "zelf gesloten" : "open";
@@ -353,20 +358,30 @@ ${bericht.url}`;
         break;
       }
       case "vrij":
-        if (score(blad).einde && (j !== laatste || blad.misworpen.length === 4)) return afgelopen();
         aankruisen(rij, j);
         logGetal(i, j, true);
         bewaar();
     }
   }
-  function afgelopen() {
-    melding("Spel afgelopen", "Je kunt nog een kruisje wissen om een fout te herstellen of een nieuw spel beginnen.");
+  function nieuweRonde() {
+    blad = nieuwBlad();
+    wijzigingen.replaceChildren();
+  }
+  function spelactie(actie) {
+    return () => {
+      const reden = eindreden(blad);
+      if (reden) {
+        melding("Spel afgelopen", `${reden} Je eindscore staat vast. Een nieuwe ronde wist dit scoreblad en de geschiedenis.`, "Nieuwe ronde", nieuweRonde);
+        return;
+      }
+      actie();
+    };
   }
   rijen.forEach(({ kleur, getallen, slot }, i) => {
     getallen.forEach((knop, j) => {
-      knop.onclick = () => tikGetal(i, j);
+      knop.onclick = spelactie(() => tikGetal(i, j));
     });
-    slot.onclick = () => {
+    slot.onclick = spelactie(() => {
       const rij = blad.rijen[i];
       if (eigenSlot(rij)) return tikGetal(i, laatste);
       if (rij.doorAnder) {
@@ -374,32 +389,27 @@ ${bericht.url}`;
           rij.doorAnder = false;
         });
       } else {
-        if (blad.misworpen.length === 4) return afgelopen();
         melding(`Heeft iemand anders ${kleur} gesloten?`, "Je sluit de rij zonder extra punten.", "Rij sluiten", () => {
           rij.doorAnder = true;
         });
       }
-    };
+    });
   });
   misworpen.forEach((knop, i) => {
-    knop.onclick = () => {
+    knop.onclick = spelactie(() => {
       if (blad.misworpen.includes(i)) {
         melding("Misworp wissen?", "Je krijgt 5 punten terug.", "Wissen", () => {
           blad.misworpen = blad.misworpen.filter((n) => n !== i);
         });
       } else {
-        if (score(blad).einde) return afgelopen();
         blad.misworpen.push(i);
         blad.misworpen.sort();
         bewaar();
       }
-    };
+    });
   });
   document.querySelector("#nieuw").onclick = () => {
-    melding("Nieuw spel beginnen?", "Alle kruisjes, sloten, misworpen en de geschiedenis van dit spel worden gewist.", "Nieuw spel", () => {
-      blad = nieuwBlad();
-      wijzigingen.replaceChildren();
-    });
+    melding("Nieuw spel beginnen?", "Alle kruisjes, sloten, misworpen en de geschiedenis van dit spel worden gewist.", "Nieuw spel", nieuweRonde);
   };
   var deelknop = document.querySelector("#delen");
   var gekopieerd = document.querySelector("#gekopieerd");

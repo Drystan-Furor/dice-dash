@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ef">
+  <title>Qwixx · Spelregels van het basisspel | Dice Dash</title>
+  <link rel="icon" type="image/png" href="./dice-dash-192.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+      max-width: 49rem;
+      background: #faf8ef;
+      color: #182739;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    a { color: #174e82; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #166abe; outline-offset: 3px; }
+    header, footer, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+    header, footer { justify-content: space-between; padding: 1.25rem 0; }
+    header b { text-transform: uppercase; font: italic 900 1.3rem system-ui; letter-spacing: -.05em; }
+    header span { color: #bd3229; }
+    header a, nav a { font-size: .9rem; font-weight: 700; }
+    nav { margin: 1rem 0; gap: .5rem; }
+    nav a { padding: .55rem .85rem; background: #182739; color: white; text-decoration: none; border-radius: 2rem; }
+    nav a:hover { background: #174e82; }
+    main {
+      padding: clamp(1rem, 4vw, 2.25rem);
+      border: 1px solid #e4e2d9;
+      border-radius: 1rem;
+      background: #fffefa;
+      box-shadow: 0 6px 18px #1827390a;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); letter-spacing: -.045em; }
+    h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+    h3 { margin-top: 1.2rem; font-size: 1.05rem; }
+    p, ul, ol { margin: .65rem 0 0; }
+    ol, ul { padding-left: 1.3rem; }
+    li + li { margin-top: .5rem; }
+    li::marker { font-weight: 800; }
+    section { border-top: 1px solid #deded6; padding-top: 1.5rem; margin-top: 1.5rem; scroll-margin-top: .75rem; }
+    .meta, footer { color: #526072; font-size: .9rem; }
+    .voorbeeld, .stop { margin-top: 1rem; padding: .85rem 1rem; border-radius: .6rem; background: #edf4fb; }
+    .stop { background: #ffede8; border-left: .3rem solid #b82929; }
+    .richting { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; margin-top: 1rem; }
+    .richting div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; padding: .55rem .8rem; border-radius: .5rem; font-weight: 750; }
+    .rood { background: #ffebe8; color: #a71925; }
+    .geel { background: #fff2c9; color: #704700; }
+    .groen { background: #e4f6ed; color: #086344; }
+    .blauw { background: #e3efff; color: #124c93; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; text-align: center; font-variant-numeric: tabular-nums; }
+    th, td { padding: .45rem .1rem; border-bottom: 1px solid #deded6; }
+    th { text-align: left; }
+    tr:nth-child(even) { background: #f1f3f5; font-weight: 700; }
+    @media (max-width: 25rem) {
+      .richting div { flex-direction: column; }
+      table { font-size: .875rem; }
+    }
+    @media print {
+      body { background: white; padding: 0; max-width: none; font-size: 10pt; }
+      header, nav, footer { display: none; }
+      main { border: 0; padding: 0; box-shadow: none; }
+      h1, h2, h3 { break-after: avoid; }
+      table, .voorbeeld, .stop, .richting, li { break-inside: avoid; }
+      section { margin-top: 1rem; padding-top: 1rem; }
+    }
+  </style>
+</head>
+<body id="boven">
+  <header>
+    <b>Dice <span>Dash</span></b>
+    <a href="./index.html">← Naar het scoreblad</a>
+  </header>
+  <main>
+    <h1>Spelregels van Qwixx</h1>
+    <p class="meta">Basisspel van Steffen Benndorf · 2–5 spelers · Vanaf 8 jaar · Circa 15 minuten</p>
+    <p>Verzamel zo veel mogelijk punten in vier kleurrijen. Hoe meer kruisjes je in één rij zet, hoe meer elk volgend kruisje daar oplevert. Elke misworp kost je vijf punten.</p>
+    <nav aria-label="Direct naar">
+      <a href="#start">Voorbereiding</a>
+      <a href="#beurt">Beurt</a>
+      <a href="#sluiten">Rij sluiten</a>
+      <a href="#einde">Speleinde</a>
+      <a href="#punten">Punten</a>
+      <a href="#app">Dice Dash</a>
+    </nav>
+
+    <section id="start">
+      <h2>Voorbereiding en speelrichting</h2>
+      <p>Geef iedereen een eigen scoreblad en een pen. Je hebt zes dobbelstenen nodig. Neem twee witte, één rode, één gele, één groene en één blauwe. Loot wie begint. Wie gooit, is de actieve speler.</p>
+      <div class="richting" aria-label="Volgorde van de getallen per kleur">
+        <div class="rood">Rood <span>2 → 12</span></div>
+        <div class="geel">Geel <span>2 → 12</span></div>
+        <div class="groen">Groen <span>12 → 2</span></div>
+        <div class="blauw">Blauw <span>12 → 2</span></div>
+      </div>
+      <p>Werk in elke rij <strong>van links naar rechts</strong>. Je hoeft niet helemaal links te beginnen. Zodra je een getal hebt aangekruist, mag je in die rij alleen nog rechts daarvan spelen. Voor het <a href="#sluiten">laatste getal</a> geldt een extra voorwaarde.</p>
+      <p>Je mag zoveel vakjes overslaan als je wilt. Die blijven definitief leeg. Op papier kun je er een streepje in zetten. Zo’n streepje telt niet mee.</p>
+      <p class="voorbeeld"><strong>Voorbeeld.</strong> Je kruist blauw 10 aan en daarna blauw 7. De 12, 11, 9 en 8 kun je nu niet meer gebruiken. Blauw 6 ligt nog wel rechts van de 7.</p>
+    </section>
+
+    <section id="beurt">
+      <h2>Een beurt in twee acties</h2>
+      <p>De actieve speler gooit alle dobbelstenen die nog meedoen één keer. Gebruik dezelfde worp voor beide acties, altijd in deze volgorde.</p>
+      <h3>1. Wit + wit voor iedereen</h3>
+      <p>De actieve speler telt de ogen van <strong>beide witte dobbelstenen</strong> op en noemt de som hardop. Iedereen, ook de actieve speler, mag dat getal in één open rij naar keuze aankruisen. Elke speler kiest onafhankelijk en mag passen. Dit geldt bij elke worp.</p>
+      <h3>2. Wit + kleur voor de actieve speler</h3>
+      <p>Als het spel nog loopt, mag alleen de actieve speler één witte dobbelsteen bij één overgebleven gekleurde dobbelsteen optellen. De som mag alleen in de rij van die kleur worden aangekruist. Ook deze actie is vrijwillig, zelfs als je de eerste hebt overgeslagen.</p>
+      <p>De actieve speler mag dus nul, één of twee getallen aankruisen. Beide getallen mogen in dezelfde rij staan als de tweede keuze verder naar rechts ligt. De andere spelers kunnen ieder hoogstens één getal aankruisen.</p>
+      <p class="voorbeeld"><strong>Eén worp, twee keuzes.</strong> Je gooit wit 2, wit 4 en rood 5. Iedereen mag de 6 gebruiken. Jij kiest rood 6 en gebruikt daarna wit 4 en rood 5 voor rood 9. Andersom mag niet. Je mag ook de witte som overslaan en alleen rood 9 nemen.</p>
+      <h3>Misworp en volgende beurt</h3>
+      <p>Heb je als actieve speler in beide acties samen geen enkel getal aangekruist? Dan moet je één misworp aankruisen, ook als je vrijwillig paste. Eén gebruikt getal is al genoeg om die straf te voorkomen. Wie niet aan de beurt is, krijgt nooit een misworp.</p>
+      <p>Als het spel nog loopt, geeft de actieve speler de overgebleven dobbelstenen met de klok mee door. De volgende speler begint weer met de witte som.</p>
+    </section>
+
+    <section id="sluiten">
+      <h2>Wanneer mag een rij op slot?</h2>
+      <ol>
+        <li>Je hebt zelf al <strong>minstens vijf getallen</strong> in die rij aangekruist. Het vijfde kruisje sluit de rij nog niet. Zet je dat vijfde kruisje bij de witte som, dan mag je als actieve speler de rij al in de tweede actie sluiten.</li>
+        <li>Je kunt met de huidige actie het meest rechtse getal maken. Dat is <strong>12 bij rood of geel</strong> en <strong>2 bij groen of blauw</strong>. Je mag ook passen.</li>
+        <li>Kies je het laatste getal, kruis dan meteen ook het slot aan en meld de sluiting hardop. Het slot telt als één extra kruisje in die rij.</li>
+        <li>Haal de dobbelsteen van die kleur direct uit het spel. De rij is voor iedereen dicht. Bestaande kruisjes blijven meetellen. Wie de rij niet zelf sluit, krijgt er geen getal of slot bij.</li>
+      </ol>
+      <p><strong>Tegelijk sluiten.</strong> Bij de witte som kiezen alle spelers gelijktijdig. Meerdere spelers kunnen dus dezelfde rij sluiten en ieder het slot verdienen, mits ze zelf al vijf eerdere kruisjes hebben. Dat telt als één gesloten kleur. Bij de tweede actie kan alleen de actieve speler sluiten.</p>
+      <p class="voorbeeld"><strong>Van vijf naar zeven.</strong> Je hebt vijf groene kruisjes en gebruikt een geldige 2. De 2 is je zesde kruisje, het slot je zevende. De rij is nu 28 punten waard. Sluit iemand anders groen en doe jij niet mee, dan houd je met vijf kruisjes 15 punten.</p>
+    </section>
+
+    <section id="einde">
+      <h2>Wanneer stopt het spel?</h2>
+      <div class="stop">
+        <strong>Het spel eindigt direct voor iedereen zodra</strong>
+        <ul>
+          <li>twee verschillende kleuren dicht zijn, ongeacht wie ze sloot, of</li>
+          <li>één speler de vierde misworp aankruist. Misworpen van verschillende spelers tel je niet bij elkaar op.</li>
+        </ul>
+      </div>
+      <p>Valt de beslissing bij de witte som, dan tellen alle gelijktijdige keuzes uit die actie mee. De actieve speler krijgt geen tweede actie meer. Er volgt geen extra beurt om iedereen even vaak te laten gooien.</p>
+      <p><strong>Kunnen er drie kleuren dicht zijn?</strong> Ja, als de tweede en derde kleur tegelijk sluiten. Stel dat rood al dicht is en de witte stenen samen 2 zijn. De ene speler sluit groen, een andere tegelijk blauw. Beide sluitingen tellen.</p>
+      <p class="voorbeeld"><strong>Rood en geel zijn al dicht.</strong> Je mag daarna geen blauw 2 meer aankruisen, ook al had je al vijf blauwe kruisjes. Het blauwe slot levert dan evenmin punten op.</p>
+    </section>
+
+    <section id="punten">
+      <h2>Wie wint?</h2>
+      <p>Tel per rij alle aangekruiste getallen en je eigen slot bij elkaar. Zoek de punten voor dat aantal op. Een lege rij is 0 punten waard.</p>
+      <table aria-label="Punten per rij voor één tot en met twaalf kruisjes">
+        <tbody>
+          <tr><th scope="row">Kruisjes</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><th scope="row">Punten</th><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td></tr>
+          <tr><th scope="row">Kruisjes</th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+          <tr><th scope="row">Punten</th><td>28</td><td>36</td><td>45</td><td>55</td><td>66</td><td>78</td></tr>
+        </tbody>
+      </table>
+      <p>Tel de vier rijscores op en trek voor elke eigen misworp 5 punten af. De hoogste eindscore wint. De basisregels van NSV geven bij gelijkspel geen extra beslisregel.</p>
+      <p class="voorbeeld"><strong>Rekenvoorbeeld.</strong> Met 7 kruisjes in rood, 5 in geel, 4 in groen, 2 in blauw en 2 misworpen kom je op 28 + 15 + 10 + 3 − 10 = <strong>46 punten</strong>.</p>
+    </section>
+
+    <section id="app">
+      <h2>Zo gebruik je Dice Dash</h2>
+      <p>Dice Dash houdt je eigen scoreblad bij. Jullie controleren aan tafel de worp, de beurtvolgorde en wie tegelijk sluit. De app ontvangt geen zetten of misworpen van andere spelers.</p>
+      <ul>
+        <li><strong>Zelf sluiten?</strong> Tik op het laatste getal. Het slot telt automatisch mee. Sluit je tegelijk met iemand anders, voer dan eerst je eigen getal in.</li>
+        <li><strong>Alleen een ander sluit?</strong> Tik op het slot van die kleur en bevestig de sluiting. Dit levert jou geen extra punten op.</li>
+        <li><strong>Gelijktijdige keuzes?</strong> Voer je eigen keuze voor de witte som in voordat je de sluitingen van anderen vastlegt. Zodra twee kleuren op je blad dicht zijn, blokkeert de app verdere invoer, ook van een derde slot.</li>
+        <li><strong>Vierde misworp?</strong> Je eigen vierde misworp blokkeert je blad. Bereikt een ander er vier, stop dan zelf ook en gebruik je huidige totaal als eindscore.</li>
+        <li><strong>Volgend potje?</strong> Na het speleinde kun je je score nog bekijken of delen. Tik op een vakje en kies <strong>Nieuwe ronde</strong> om het blad en de geschiedenis te wissen. Je naam blijft staan. Met <strong>Annuleren</strong> behoud je de eindstand.</li>
+      </ul>
+    </section>
+
+    <section id="bronnen">
+      <h2>Bronnen</h2>
+      <p>Deze onafhankelijke uitleg volgt het klassieke dobbelspel, zonder uitbreidingen of huisregels. De aanwijzingen voor Dice Dash beschrijven alleen de bediening van dit scoreblad.</p>
+      <ul>
+        <li><a href="https://www.nsv.de/wp-content/uploads/2024/04/QwixxWuerfel_GB.pdf">NSV · Officiële spelregels van Qwixx (Engelse pdf)</a>, pagina 1–4.</li>
+        <li><a href="https://www.whitegoblingames.com/product/qwixx-dobbelspel/">White Goblin Games · Nederlandstalige uitgave van het dobbelspel</a>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <a href="./index.html">← Naar het scoreblad</a>
+    <a href="#boven">Terug naar boven ↑</a>
+  </footer>
+</body>
+</html>

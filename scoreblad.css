@@ -36,6 +36,11 @@ body {
 }
 
 .historiekop svg { width: 1.4rem; }
+.historiekop a { padding: .5rem 0; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 26rem) {
+  .historiekop span { display: none; }
+}
+#melding > div { flex-wrap: wrap; }
 #geschiedenis > p { margin-top: 1rem; }
 #wijzigingen:not(:empty) + p,
 #geschiedenis:has(ol:empty) .historiekop span { display: none; }
