@@ -21,7 +21,7 @@
   }
   function eindreden(blad) {
     if (blad.misworpen.length >= 4) return "Je hebt vier misworpen aangekruist.";
-    if (blad.rijen.filter(gesloten).length >= 2) return "Er zijn al twee kleuren gesloten.";
+    if (blad.rijen.filter(gesloten).length >= 2) return "Twee kleuren zijn gesloten.";
     return "";
   }
   function score(blad2) {
@@ -167,6 +167,82 @@ ${bericht.url}`;
     werkKnopBij();
   }
 
+  function vierEindscore(canvas) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    canvas.hidden = false;
+    const schaal = Math.min(window.devicePixelRatio || 1, 2);
+    const breedte = canvas.clientWidth;
+    const hoogte = canvas.clientHeight;
+    canvas.width = breedte * schaal;
+    canvas.height = hoogte * schaal;
+    ctx.scale(schaal, schaal);
+
+    const spetteren = 1600;
+    const dwarrelen = 1400;
+    const laatsteUitbarsting = spetteren - 400;
+    const kleuren = ["#ff7169", "#ffda62", "#55e6b3", "#6bcaff", "#fff5c3"];
+    const straal = Math.min(breedte, hoogte) * .35;
+    const deeltjes = [];
+    for (const [start, x, y] of [[0, .22, .27], [230, .79, .19], [480, .87, .57],
+      [730, .14, .61], [980, .42, .12], [laatsteUitbarsting, .76, .35]]) {
+      for (let i = 0; i < 36; i++) {
+        const hoek = (i + Math.random()) * Math.PI / 18;
+        const afstand = straal * (.35 + Math.random() * .8);
+        deeltjes.push({
+          start, x: x * breedte, y: y * hoogte, hoek,
+          dx: Math.cos(hoek) * afstand, dy: Math.sin(hoek) * afstand,
+          kleur: kleuren[i % kleuren.length], glitter: i % 3 === 0,
+          snelheid: .7 + Math.random() * .6
+        });
+      }
+    }
+
+    const begin = performance.now();
+    function teken(nu) {
+      const tijd = nu - begin;
+      ctx.clearRect(0, 0, breedte, hoogte);
+      if (tijd >= spetteren + dwarrelen) {
+        canvas.hidden = true;
+        return;
+      }
+      for (const d of deeltjes) {
+        if (tijd < d.start) continue;
+        const leeftijd = tijd - d.start;
+        const vlucht = Math.min(1, leeftijd / 400);
+        const afstand = 1 - (1 - vlucht) ** 3;
+        const draai = leeftijd * .006 * d.snelheid + d.hoek;
+        const val = Math.max(0, leeftijd - 200) / dwarrelen;
+        const x = d.x + d.dx * afstand + Math.sin(draai) * vlucht * 12;
+        const y = d.y + d.dy * afstand + val * hoogte * .34 * d.snelheid;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = d.kleur;
+        ctx.globalAlpha = Math.min(1, (spetteren + dwarrelen - tijd) / 500);
+        if (vlucht < 1) {
+          ctx.rotate(d.hoek);
+          ctx.fillRect(-straal * .26 * (1 - vlucht), -1.5, straal * .26 * (1 - vlucht) + 3, 3);
+        } else if (d.glitter) {
+          const grootte = 4 + Math.sin(draai * 2) * 3;
+          ctx.fillRect(-1, -grootte, 2, grootte * 2);
+          ctx.fillRect(-grootte, -1, grootte * 2, 2);
+        } else {
+          ctx.rotate(draai);
+          ctx.scale(Math.cos(draai * 1.5), 1);
+          ctx.fillRect(-3, -5, 6, 10);
+        }
+        ctx.restore();
+      }
+      frame = requestAnimationFrame(teken);
+    }
+    let frame = requestAnimationFrame(teken);
+    return () => {
+      cancelAnimationFrame(frame);
+      canvas.hidden = true;
+    };
+  }
+
   // scoreblad.ts
   var sleutel = "dice-dash:v1";
   var rijen = Array.from(document.querySelectorAll(".rij"), (element) => ({
@@ -178,6 +254,8 @@ ${bericht.url}`;
   var scores = document.querySelectorAll(".score > span");
   var totaal = document.querySelector(".score strong");
   var titel = document.querySelector(".score div h2");
+  var eindscherm = document.querySelector("#eindscherm");
+  var stopConfetti;
   var venster = document.querySelector("#melding");
   var terug = document.querySelector("#terug");
   var bevestig = document.querySelector("#bevestig");
@@ -257,7 +335,11 @@ ${bericht.url}`;
     } catch {
       waarschuwing("Opslaan lukt niet. Je score blijft alleen tijdens dit bezoek beschikbaar.");
     }
-    toonBlad();
+    const stand = toonBlad();
+    if (stand.einde) {
+      toonEindscore(stand);
+      stopConfetti = vierEindscore(eindscherm.querySelector("canvas"));
+    }
   }
   function melding(vraag, uitleg, keuze = "Begrepen", actie) {
     document.querySelector("#vraag").textContent = vraag;
@@ -321,6 +403,7 @@ ${bericht.url}`;
     scores[4].textContent = String(stand.straf);
     titel.textContent = stand.einde ? "Eindscore" : "Totaal";
     totaal.textContent = String(stand.totaal);
+    return stand;
   }
   function tikGetal(i, j) {
     const rij = blad.rijen[i];
@@ -367,13 +450,26 @@ ${bericht.url}`;
     blad = nieuwBlad();
     wijzigingen.replaceChildren();
   }
+  function toonEindscore(stand = score(blad)) {
+    document.querySelector("#eindscore").textContent = String(stand.totaal);
+    document.querySelector("#eindreden").textContent = eindreden(blad);
+    eindscherm.showModal();
+  }
+  function sluitEindscherm() {
+    stopConfetti?.();
+    stopConfetti = undefined;
+    eindscherm.close();
+  }
+  eindscherm.oncancel = sluitEindscherm;
+  document.querySelector("#bekijk").onclick = sluitEindscherm;
+  document.querySelector("#opnieuw").onclick = () => {
+    sluitEindscherm();
+    nieuweRonde();
+    bewaar();
+  };
   function spelactie(actie) {
     return () => {
-      const reden = eindreden(blad);
-      if (reden) {
-        melding("Spel afgelopen", `${reden} Je eindscore staat vast. Een nieuwe ronde wist dit scoreblad en de geschiedenis.`, "Nieuwe ronde", nieuweRonde);
-        return;
-      }
+      if (eindreden(blad)) return toonEindscore();
       actie();
     };
   }
@@ -432,6 +528,7 @@ ${bericht.url}`;
     }
   };
   function toonPagina() {
+    if (eindscherm.open) sluitEindscherm();
     document.querySelectorAll("dialog[open]").forEach((venster2) => venster2.close());
     const gedeeld = leesDeellink(location.hash);
     geschiedenis.hidden = !!gedeeld;

@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./dice-dash-192.png">
   <title>Dice Dash · Scoreblad</title>
-  <link rel="stylesheet" href="./scoreblad.css?v=8">
-  <script defer src="./scoreblad.js?v=7"></script>
+  <link rel="stylesheet" href="./scoreblad.css?v=9">
+  <script defer src="./scoreblad.js?v=8"></script>
 </head>
 <body class="grid min-h-dvh place-items-center bg-[#faf8ef] font-sans text-[#182739]">
   <svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
@@ -199,6 +199,32 @@
         <button type="submit" class="rounded-xl bg-[#182739] px-4 py-3 text-white">Opslaan</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="eindscherm" aria-labelledby="eindtitel eindscore" aria-describedby="eindreden">
+    <canvas aria-hidden="true" hidden></canvas>
+    <div>
+      <svg class="beker" aria-hidden="true" viewBox="0 0 160 108">
+        <path d="M56 19H31q0 37 34 37m39-37h25q0 37-34 37" stroke="#ffbf3e" stroke-width="7" stroke-linejoin="round" fill="none"/>
+        <path fill="#f3a322" d="M74 60h12v10q0 13 14 15v6H60v-6q14-2 14-15z"/>
+        <path fill="#ffda62" d="M47 10h66c0 34-10 56-33 56S47 44 47 10"/>
+        <path fill="#ffbd37" d="M80 10h33c0 34-10 56-33 56 13-7 18-25 18-56"/>
+        <path fill="#fff5c3" d="m80 19 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+        <rect x="43" y="6" width="74" height="8" rx="4" fill="#ffea91"/>
+        <rect x="54" y="87" width="52" height="12" rx="4" fill="#ffda62"/>
+        <path fill="#ffda62" d="M22 51q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11m120-47q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/>
+        <path fill="#fff5c3" d="M127 57q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13M16 20l5 7-5 7-5-7z"/>
+      </svg>
+      <h2 id="eindtitel">Eindscore</h2>
+      <strong id="eindscore"></strong>
+      <p id="eindreden"></p>
+      <button id="opnieuw">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+        </svg>
+        Nieuw spel
+      </button>
+      <button id="bekijk">Bekijk scoreblad</button>
+    </div>
   </dialog>
   <dialog id="melding" aria-labelledby="vraag" aria-describedby="uitleg">
     <h2 id="vraag" class="text-xl font-extrabold"></h2>

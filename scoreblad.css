@@ -19,6 +19,108 @@
   text-decoration-thickness: .075em;
 }
 
+html:has(#eindscherm[open]) { overflow: hidden; }
+
+#eindscherm {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: #fffefa;
+  background: radial-gradient(ellipse at 50% 35%, #284868, #182739 68%);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+
+#eindscherm canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#eindscherm > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-left), env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom));
+  text-shadow: 0 2px 8px #101e30;
+}
+
+.beker {
+  height: min(16dvh, 32vw, 9rem);
+  margin-bottom: 2dvh;
+}
+
+#eindtitel {
+  font-size: clamp(1rem, 3.2dvh, 1.75rem);
+  font-weight: 900;
+  letter-spacing: .16em;
+  padding-left: .16em;
+  text-transform: uppercase;
+  color: #ffda62;
+}
+
+#eindscore {
+  font-size: min(44vw, 32dvh, 16rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  padding-right: .055em;
+  line-height: 1.1;
+  text-shadow: 0 .035em 0 #111e30;
+}
+
+#eindreden {
+  margin: 1dvh 0 5dvh;
+  font-weight: 600;
+}
+
+#eindscherm button {
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+#eindscherm button:focus-visible { outline-color: white; }
+#opnieuw {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  width: min(100%, 17rem);
+  padding: .8em;
+  color: #182739;
+  background: #ffda62;
+  box-shadow: 0 4px 0 #d99529;
+  font-size: 1.25rem;
+}
+
+#opnieuw svg { width: 1.2em; }
+#opnieuw:active { background: #ffc43c; }
+#bekijk { margin-top: 1rem; padding-inline: 1rem; }
+#bekijk:hover { text-decoration: underline; }
+
+@media (max-height: 30rem) {
+  .beker { height: 13dvh; margin: 0; }
+  #eindscore { font-size: 29dvh; }
+  #eindreden { margin: 0 0 3dvh; font-size: .875rem; }
+  #opnieuw { padding: .5em; font-size: 1.125rem; }
+  #bekijk { margin-top: .5rem; font-size: .875rem; }
+}
+
+@media (max-height: 21rem) {
+  .beker { display: none; }
+}
+
 /* Het scoreblad houdt in landschap het hele eerste scherm. */
 body {
   grid-template-columns: 100%;
